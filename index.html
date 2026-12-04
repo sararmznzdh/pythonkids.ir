@@ -1,107 +1,214 @@
 <!DOCTYPE html>
-<html lang="fa">
+<html lang="fa" dir="rtl" class="no-js">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6d4aff">
+    <meta name="description" content="آموزش برنامه‌نویسی پایتون به کودکان و نوجوانان ۸ تا ۱۸ سال، به‌صورت جلسات خصوصی و آنلاین؛ از مقدمات تا بازی‌سازی، علم داده، هوش مصنوعی و طراحی سایت.">
+    <meta property="og:title" content="PythonKids.ir - آموزش پایتون به کودکان و نوجوانان">
+    <meta property="og:description" content="آموزش برنامه‌نویسی پایتون به کودکان و نوجوانان ۸ تا ۱۸ سال، به‌صورت جلسات خصوصی و آنلاین؛ از مقدمات تا بازی‌سازی، علم داده، هوش مصنوعی و طراحی سایت.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:image" content="https://www.pythonkids.ir/cyan%20background%20(1).webp">
+    <link rel="icon" type="image/png" href="logo.png">
     <title>PythonKids.ir - آموزش پایتون به کودکان و نوجوانان</title>
-    <link rel="stylesheet" href="styles.css">
-    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700&display=swap" rel="stylesheet">
+    <script>document.documentElement.className = 'js';</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <header>
         <div class="container">
-            <h1>PythonKids.ir</h1>
-            <nav>
+            <h1 class="brand"><span class="brand-mark"><img src="logo.png" alt=""></span><span>Python<b>Kids</b>.ir</span></h1>
+            <button class="menu-toggle" type="button" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="main-nav"><i class="fa fa-bars"></i></button>
+            <nav id="main-nav" aria-label="منوی اصلی">
                 <ul>
                     <li><a href="#home">خانه</a></li>
                     <li><a href="#python-what">پایتون چیست؟</a></li>
                     <li><a href="#courses">دوره‌ها</a></li>
                     <li><a href="#about">درباره ما</a></li>
-                    <li><a href="#contact">تماس با ما</a></li>
+                    <li><a href="#contact" class="nav-cta">تماس با ما</a></li>
                 </ul>
             </nav>
         </div>
     </header>
 
     <section id="home" class="hero">
+        <div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span></div>
+        <div class="grid-bg" aria-hidden="true"></div>
         <div class="container">
-            <h2>آموزش برنامه‌نویسی برای کودکان و نوجوانان</h2>
-            <p>یادگیری پایتون از پایه تا پیشرفته به شیوه‌ای جذاب و سرگرم‌کننده</p>
-            <a href="#courses" class="btn">مشاهده دوره‌ها</a>
+            <div class="hero-text">
+                <span class="hero-badge"><span class="pulse"></span> دوره‌های آنلاین و خصوصی برای ۸ تا ۱۸ سال</span>
+                <h2>آموزش برنامه‌نویسی برای <span class="grad">کودکان و نوجوانان</span></h2>
+                <p>یادگیری پایتون از پایه تا پیشرفته به شیوه‌ای جذاب و سرگرم‌کننده</p>
+                <div class="hero-actions">
+                    <a href="#courses" class="btn">مشاهده دوره‌ها <i class="fa fa-arrow-left"></i></a>
+                    <a href="#contact" class="btn btn-ghost">تماس با ما</a>
+                </div>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <span class="chip c1"><i class="fa fa-gamepad"></i> Pygame</span>
+                <span class="chip c2"><i class="fa fa-robot"></i> AI</span>
+                <span class="chip c3"><i class="fa fa-chart-line"></i> Pandas</span>
+                <span class="chip c4">🐢 Turtle</span>
+                <div class="code-window term">
+                    <div class="code-bar"><i></i><i></i><i></i><em>python3 — PythonKids</em></div>
+<div class="code-body" id="term" data-static="1"><span class="p">&gt;&gt;&gt;</span> <span class="f">print</span>(<span class="s">"Hello, PythonKids!"</span>)
+Hello, PythonKids!
+<span class="p">&gt;&gt;&gt;</span> <span class="k">for</span> i <span class="k">in</span> <span class="f">range</span>(<span class="s">3</span>):
+<span class="p">...</span>     <span class="f">print</span>(<span class="s">"level"</span>, i + <span class="s">1</span>)
+level 1
+level 2
+level 3</div>
+                </div>
+            </div>
         </div>
     </section>
 
+    <section class="stats" aria-label="ویژگی‌های PythonKids">
+        <div class="container">
+            <ul class="stats-grid">
+                <li class="reveal"><i class="fa fa-layer-group"></i><b>۵</b><span>دورهٔ تخصصی</span></li>
+                <li class="reveal"><i class="fa fa-child-reaching"></i><b>۸ تا ۱۸</b><span>سال؛ کودکان و نوجوانان</span></li>
+                <li class="reveal"><i class="fa fa-user-group"></i><b>خصوصی</b><span>جلسات یک‌ساعتهٔ آنلاین</span></li>
+                <li class="reveal"><i class="fa fa-graduation-cap"></i><b>شریف</b><span>مدرسان فارغ‌التحصیل دانشگاه صنعتی شریف</span></li>
+            </ul>
+        </div>
+    </section>
+
+    <div class="marquee-wrap"><div class="marquee" aria-hidden="true">
+        <div class="marquee-track">
+            <span>Python</span><span>Turtle</span><span>Pygame</span><span>Tkinter</span><span>Matplotlib</span><span>NumPy</span><span>Pandas</span><span>OpenCV</span><span>Scikit-learn</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Bootstrap</span>
+            <span>Python</span><span>Turtle</span><span>Pygame</span><span>Tkinter</span><span>Matplotlib</span><span>NumPy</span><span>Pandas</span><span>OpenCV</span><span>Scikit-learn</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Bootstrap</span>
+        </div>
+    </div></div>
+
     <section id="python-what" class="python-what">
         <div class="container">
-            <div class="logo">
-                <img src="logo.png" alt="Python Logo" style="height: 50px;">
-            </div>
-            <h2>پایتون چیست؟</h2>
-            <p>پایتون یک زبان برنامه‌نویسی ساده و قدرتمند است که برای یادگیری برنامه‌نویسی مناسب است. این زبان به خاطر سادگی و خوانایی بالای کدهایش، به عنوان یک انتخاب عالی برای کودکان و نوجوانان شناخته می‌شود.</p>
-            
-            <h3>فواید یادگیری پایتون برای بچه‌ها:</h3>
-            <ul>
-                <li>یادگیری اصول برنامه‌نویسی: کودکان با یادگیری پایتون اصول پایه‌ای برنامه‌نویسی را درک می‌کنند.</li>
-                <li>تقویت مهارت‌های حل مسئله: برنامه‌نویسی به کودکان کمک می‌کند تا توانایی حل مسائل را بهبود بخشند.</li>
-                <li>پرورش خلاقیت: ساخت بازی‌ها و برنامه‌ها با پایتون به کودکان این امکان را می‌دهد تا خلاقیت خود را به کار ببرند.</li>
-                <li>آماده‌سازی برای آینده: یادگیری برنامه‌نویسی مهارت‌های مهمی را برای آینده شغلی آنها فراهم می‌آورد.</li>
-            </ul>
-            <div style="display: flex; justify-content: center; align-items: center;">
-                <img src="cyan background (1).webp" alt="کودکان در حال یادگیری کدنویسی" style="width:50%; height:auto;">
-            </div>
+            <div class="reveal">
+                <div class="logo">
+                    <img src="logo.png" alt="Python Logo" style="height: 50px;">
+                </div>
+                <h2>پایتون چیست؟</h2>
+                <p class="intro-text">پایتون یک زبان برنامه‌نویسی ساده و قدرتمند است که برای یادگیری برنامه‌نویسی مناسب است. این زبان به خاطر سادگی و خوانایی بالای کدهایش، به عنوان یک انتخاب عالی برای کودکان و نوجوانان شناخته می‌شود.</p>
 
+                <h3>فواید یادگیری پایتون برای بچه‌ها:</h3>
+                <ul class="benefits">
+                    <li>یادگیری اصول برنامه‌نویسی: کودکان با یادگیری پایتون اصول پایه‌ای برنامه‌نویسی را درک می‌کنند.</li>
+                    <li>تقویت مهارت‌های حل مسئله: برنامه‌نویسی به کودکان کمک می‌کند تا توانایی حل مسائل را بهبود بخشند.</li>
+                    <li>پرورش خلاقیت: ساخت بازی‌ها و برنامه‌ها با پایتون به کودکان این امکان را می‌دهد تا خلاقیت خود را به کار ببرند.</li>
+                    <li>آماده‌سازی برای آینده: یادگیری برنامه‌نویسی مهارت‌های مهمی را برای آینده شغلی آنها فراهم می‌آورد.</li>
+                </ul>
+            </div>
+            <div class="art-frame reveal">
+                <img src="cyan background (1).webp" alt="کودکان در حال یادگیری کدنویسی" width="2304" height="1792" loading="lazy">
+            </div>
         </div>
     </section>
 
     <section id="courses" class="courses">
         <div class="container">
-            <h2>دوره‌های آموزشی</h2>
+            <div class="section-title reveal">
+                <span class="eyebrow">مسیر یادگیری</span>
+                <h2>دوره‌های آموزشی</h2>
+            </div>
             <div class="course-list">
-                
-                <div class="course">
+
+                <div class="course reveal">
                     <h3><i class="fa fa-laptop-code"></i> <a href="intro-python.html">مقدمات پایتون</a></h3>
                     <p>آموزش مفاهیم ابتدایی پایتون با مثال‌های ساده</p>
+                    <span class="tag">۲ ترم · ۲۵ جلسه</span> <span class="more">مشاهده سرفصل‌ها <i class="fa fa-arrow-left"></i></span>
                 </div>
-                <div class="course">
+                <div class="course reveal">
                     <h3><i class="fa fa-gamepad"></i> <a href="game.html">پایتون و بازی‌سازی</a></h3>
                     <p>ساخت بازی‌های کوچک با استفاده از پایتون</p>
+                    <span class="tag">۳ ترم · ۵۰ جلسه</span> <span class="more">مشاهده سرفصل‌ها <i class="fa fa-arrow-left"></i></span>
                 </div>
-                <div class="course">
+                <div class="course reveal">
                     <h3><i class="fa fa-chart-line"></i> <a href="data.html">پایتون و علم داده</a></h3>
                     <p>یادگیری تجزیه و تحلیل داده ها با پایتون</p>
+                    <span class="tag">۳ بخش · ۱۵ جلسه</span> <span class="more">مشاهده سرفصل‌ها <i class="fa fa-arrow-left"></i></span>
                 </div>
-                <div class="course">
+                <div class="course reveal">
                     <h3><i class="fa fa-robot"></i> <a href="AI.html">پایتون و هوش مصنوعی</a></h3>
                     <p>یادگیری مفاهیم اولیه هوش مصنوعی با پایتون</p>
+                    <span class="tag">۳ ترم · ۳۰ جلسه</span> <span class="more">مشاهده سرفصل‌ها <i class="fa fa-arrow-left"></i></span>
                 </div>
-                <div class="course">
+                <div class="course reveal">
                     <h3><i class="fa fa-laptop"></i><a href="web.html">پایتون و طراحی سایت</a></h3>
                     <p>طراحی سایت با استفاده از پایتون</p>
+                    <span class="tag">مقدماتی و پیشرفته</span> <span class="more">مشاهده سرفصل‌ها <i class="fa fa-arrow-left"></i></span>
+                </div>
+            </div>
+            <div class="courses-art">
+                <div class="art-frame reveal">
+                    <img src="purple background.webp" alt="کودکان در حال یادگیری کدنویسی" width="2304" height="1792" loading="lazy">
                 </div>
             </div>
         </div>
-       <div style="display: flex; justify-content: center; align-items: center; margin-top: 20px;">
-         <img src="purple background.webp" alt="کودکان در حال یادگیری کدنویسی" style="width:50%; height:auto; margin-top: 20px;">
-       </div>
+    </section>
 
+    <section class="roadmap" id="roadmap">
+        <div class="container">
+            <div class="section-title reveal">
+                <span class="eyebrow">نقشهٔ ماجراجویی</span>
+                <h2>از اولین خط کد تا ساختن پروژهٔ واقعی</h2>
+            </div>
+            <ol class="steps">
+                <li class="reveal"><span class="lvl">مرحلهٔ ۱</span><i class="fa fa-seedling"></i><h3>مقدمات پایتون</h3><p>با print، متغیرها، حلقه‌ها و ترتل شروع می‌کنیم.</p></li>
+                <li class="reveal"><span class="lvl">مرحلهٔ ۲</span><i class="fa fa-route"></i><h3>مسیر دلخواه را انتخاب کن</h3><p>بازی‌سازی، علم داده، هوش مصنوعی یا طراحی سایت.</p></li>
+                <li class="reveal"><span class="lvl">مرحلهٔ ۳</span><i class="fa fa-rocket"></i><h3>پروژهٔ خودت را بساز</h3><p>با جلسات خصوصی، پروژه‌های عملی و کاربردی می‌سازی.</p></li>
+            </ol>
+        </div>
     </section>
 
     <section id="about" class="about">
-        <div class="container">
+        <div class="container reveal">
             <h2>درباره ما</h2>
-            <p>PythonKids با هدف آموزش برنامه‌نویسی پایتون به کودکان و نوجوانان ۸تا۱۸ سال، توسط فارغ التحصیلان <p><span style="color: red;">دانشگاه صنعتی شریف</span> </p>
- از طریق دوره‌های آنلاین تأسیس شده است.</p>
+            <p>PythonKids با هدف آموزش برنامه‌نویسی پایتون به کودکان و نوجوانان ۸تا۱۸ سال، توسط فارغ التحصیلان <span class="uni">دانشگاه صنعتی شریف</span> از طریق دوره‌های آنلاین تأسیس شده است.</p>
+        </div>
+    </section>
+
+    <section class="faq">
+        <div class="container">
+            <div class="section-title reveal">
+                <span class="eyebrow">سؤالات پرتکرار</span>
+                <h2>هرچه می‌خواهید بدانید</h2>
+            </div>
+            <div class="faq-list reveal">
+                <details open><summary>این دوره‌ها برای چه سنی مناسب است؟</summary><p>دوره‌های PythonKids برای کودکان و نوجوانان ۸ تا ۱۸ سال طراحی شده است.</p></details>
+                <details><summary>کلاس‌ها چگونه برگزار می‌شود؟</summary><p>همهٔ دوره‌ها به‌صورت جلسات خصوصی و آنلاین برگزار می‌شود و هر جلسه حدود یک ساعت است.</p></details>
+                <details><summary>مدرسان چه کسانی هستند؟</summary><p>PythonKids توسط فارغ‌التحصیلان دانشگاه صنعتی شریف تأسیس شده و تدریس می‌شود.</p></details>
+                <details><summary>از کجا شروع کنیم؟</summary><p>بهترین شروع، دورهٔ «مقدمات پایتون» است. برای هماهنگی با ما در تماس باشید.</p></details>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-band">
+        <div class="container reveal">
+            <div>
+                <h2>آماده‌اید اولین برنامهٔ پایتون را بنویسید؟</h2>
+                <p>برای هماهنگی جلسهٔ آنلاین با ما در تماس باشید.</p>
+            </div>
+            <a href="#contact" class="btn"><i class="fa fa-comments"></i> تماس با ما</a>
         </div>
     </section>
 
     <section id="contact" class="contact">
         <div class="container">
-            <h2>تماس با ما</h2>
-            <p>مدیریت: دکتر ساناز رمضان زاده 9122931687 (98+)</p>
-            <p>ایمیل: <a href="mailto:Ramezanzadeh.sanaz@gmail.com">Ramezanzadeh.sanaz@gmail.com</a></p>
-            <p>تلگرام: <a href="https://t.me/SaaRaaNaaZ" target="_blank">@TelegramID</a></p>
-            <p>اینستاگرام: <a href="https://instagram.com/Python_Kids_" target="_blank">@InstagramID</a></p>
+            <div class="section-title reveal">
+                <span class="eyebrow">در ارتباط باشیم</span>
+                <h2>تماس با ما</h2>
+            </div>
+            <div class="contact-grid">
+                <p class="reveal"><i class="fa fa-user-tie"></i><span class="txt">مدیریت: دکتر ساناز رمضان زاده <a class="ltr" href="tel:+989122931687">9122931687 (98+)</a></span></p>
+                <p class="reveal"><i class="fa fa-envelope"></i><span class="txt">ایمیل: <a class="ltr" href="mailto:Ramezanzadeh.sanaz@gmail.com">Ramezanzadeh.sanaz@gmail.com</a></span></p>
+                <p class="reveal"><i class="fa fa-paper-plane"></i><span class="txt">تلگرام: <a class="ltr" href="https://t.me/SaaRaaNaaZ" target="_blank" rel="noopener">@TelegramID</a></span></p>
+                <p class="reveal"><i class="fa fa-camera"></i><span class="txt">اینستاگرام: <a class="ltr" href="https://instagram.com/Python_Kids_" target="_blank" rel="noopener">@InstagramID</a></span></p>
+            </div>
         </div>
     </section>
 
@@ -110,5 +217,6 @@
             <p>© 2024 PythonKids.ir - تمامی حقوق محفوظ است.</p>
         </div>
     </footer>
+    <script src="script.js"></script>
 </body>
 </html>

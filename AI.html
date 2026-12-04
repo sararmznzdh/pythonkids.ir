@@ -1,48 +1,88 @@
 <!DOCTYPE html>
-<html lang="fa">
+<html lang="fa" dir="rtl" class="no-js">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#6d4aff">
+    <meta name="description" content="هوش مصنوعی — دوره‌های آنلاین و خصوصی آموزش پایتون برای کودکان و نوجوانان در PythonKids.ir">
+    <meta property="og:title" content="هوش مصنوعی - PythonKids.ir">
+    <meta property="og:description" content="هوش مصنوعی — دوره‌های آنلاین و خصوصی آموزش پایتون برای کودکان و نوجوانان در PythonKids.ir">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="fa_IR">
+    <meta property="og:image" content="https://www.pythonkids.ir/cyan%20background%20(1).webp">
+    <link rel="icon" type="image/png" href="logo.png">
     <title>هوش مصنوعی - PythonKids.ir</title>
+    <script>document.documentElement.className = 'js';</script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <link rel="stylesheet" href="styles.css">
 </head>
-<body>
+<body class="theme-ai">
     <header>
-        <h1>پایتون و هوش مصنوعی</h1>
+        <div class="container">
+            <a class="brand" href="index.html"><span class="brand-mark"><img src="logo.png" alt=""></span><span>Python<b>Kids</b>.ir</span></a>
+            <button class="menu-toggle" type="button" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="main-nav"><i class="fa fa-bars"></i></button>
+            <nav id="main-nav" aria-label="منوی اصلی">
+                <ul>
+                    <li><a href="index.html#home">خانه</a></li>
+                    <li><a href="index.html#python-what">پایتون چیست؟</a></li>
+                    <li><a href="index.html#courses" class="active">دوره‌ها</a></li>
+                    <li><a href="index.html#about">درباره ما</a></li>
+                    <li><a href="index.html#contact" class="nav-cta">تماس با ما</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
+
+    <div class="course-hero">
+        <span class="blob b1"></span><span class="blob b2"></span>
+        <div class="container">
+            <div class="crumbs"><a href="index.html">خانه</a><span>/</span><a href="index.html#courses">دوره‌ها</a><span>/</span>پایتون و هوش مصنوعی</div>
+            <div class="big-icon"><i class="fa fa-robot"></i></div>
+            <h1>پایتون و هوش مصنوعی</h1>
+        </div>
+    </div>
 
     <section class="course-details">
         <h2>این دوره در سه ترم ارائه می‌شود و به آموزش مفاهیم اصلی هوش مصنوعی می‌پردازد:</h2>
-
-        <h3>ترم 1: AI1</h3>
-        <ul>
-            <li>مفاهیم هوش مصنوعی</li>
+        <div class="term-card reveal"><h3><span class="num">1</span>ترم 1: AI1</h3>
+        <ul><li>مفاهیم هوش مصنوعی</li>
             <li>مفاهیم یادگیری ماشین</li>
             <li>مقدمه‌ای بر تبدیل متن به گفتار با ماژول pyttsx3</li>
             <li>درک بینایی کامپیوتری با ماژول OpenCV</li>
-            <li>مقدمه‌ای بر تشخیص گفتار</li>
-        </ul>
-
-        <h3>ترم 2: AI2</h3>
-        <ul>
-            <li>مقدمه‌ای بر یادگیری ماشین با Scikit-learn</li>
+            <li>مقدمه‌ای بر تشخیص گفتار</li></ul>
+        </div>
+        <div class="term-card reveal"><h3><span class="num">2</span>ترم 2: AI2</h3>
+        <ul><li>مقدمه‌ای بر یادگیری ماشین با Scikit-learn</li>
             <li>پیاده‌سازی الگوریتم K-نزدیک‌ترین همسایه‌ها (KNN)</li>
             <li>مدل‌سازی درخت تصمیم‌گیری</li>
-            <li>تحلیل رگرسیون خطی</li>
-        </ul>
-
-        <h3>ترم 3: AI3</h3>
-        <ul>
-            <li>مبانی پردازش تصویر با ماژول pillow</li>
+            <li>تحلیل رگرسیون خطی</li></ul>
+        </div>
+        <div class="term-card reveal"><h3><span class="num">3</span>ترم 3: AI3</h3>
+        <ul><li>مبانی پردازش تصویر با ماژول pillow</li>
             <li>اصول بینایی کامپیوتری با ماژول OpenCV</li>
-            <li>تسلط بر ماژول سفارشی "photo"</li>
-        </ul>
+            <li>تسلط بر ماژول سفارشی "photo"</li></ul>
+        </div>
+        <div class="session-note"><p>هر ترم شامل ۱۰ جلسه آموزشی خصوصی و آنلاین است که دانش‌آموزان را با مهارت‌های مختلف هوش مصنوعی آشنا می‌کند.</p></div>
 
-        <p>هر ترم شامل ۱۰ جلسه آموزشی خصوصی و آنلاین است که دانش‌آموزان را با مهارت‌های مختلف هوش مصنوعی آشنا می‌کند.</p>
+        <div class="course-nav">
+            <h3>سایر دوره‌ها</h3>
+            <div class="pills">
+                <a href="intro-python.html">مقدمات پایتون</a>
+                <a href="game.html">پایتون و بازی‌سازی</a>
+                <a href="data.html">پایتون و علم داده</a>
+                <a href="AI.html" aria-current="page">پایتون و هوش مصنوعی</a>
+                <a href="web.html">پایتون و طراحی سایت</a>
+            </div>
+            <div class="back-home"><a class="btn" href="index.html#courses"><i class="fa fa-arrow-right"></i> بازگشت به دوره‌ها</a></div>
+        </div>
     </section>
 
     <footer>
         <p>© 2024 PythonKids.ir - تمامی حقوق محفوظ است.</p>
     </footer>
+    <script src="script.js"></script>
 </body>
 </html>

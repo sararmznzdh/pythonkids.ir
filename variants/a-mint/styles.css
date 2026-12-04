@@ -1,0 +1,90 @@
+/* PythonKids.ir — نسخهٔ «نعنایی تازه»
+   فقط جایگزین styles.css کنید؛ HTML و محتوا بدون تغییر می‌ماند. */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root { --main: #00b894; --main-d: #008f76; --accent: #fd6eb6; --bg: #f4f7f6; --ink: #2d3436; --card: #fff; --r: 18px; }
+html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+body { line-height: 1.9; font-family: 'Vazirmatn', sans-serif; direction: rtl; background: var(--bg); color: var(--ink); font-size: 17px; }
+img { max-width: 100%; height: auto; }
+a { color: var(--main-d); }
+.container { width: min(1100px, 90%); margin: 0 auto; }
+
+/* header */
+header { background: #00b894; box-shadow: 0 4px 18px rgba(0,184,148,.35); padding: 16px 0; position: sticky; top: 0; z-index: 20; }
+header .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+header h1 { color: #fff; font-size: 24px; font-weight: 800; }
+header nav ul { list-style: none; display: flex; gap: 6px; flex-wrap: wrap; padding: 0; margin: 0; }
+header nav ul li { margin: 0; }
+header nav ul li a { color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; padding: 7px 15px; border-radius: 999px; transition: background .2s; display: block; }
+header nav ul li a:hover { background: rgba(255,255,255,.2); }
+
+/* hero */
+.hero { background: linear-gradient(135deg, #00b894 0%, #00a3a3 100%); color: #fff; text-align: center; padding: 110px 0 120px; position: relative; overflow: hidden; }
+.hero::before, .hero::after { content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.10); }
+.hero::before { width: 320px; height: 320px; top: -120px; right: -80px; }
+.hero::after { width: 200px; height: 200px; bottom: -70px; left: 6%; background: rgba(253,110,182,.35); }
+.hero .container { position: relative; z-index: 1; }
+.hero h2 { font-size: clamp(28px, 4.4vw, 46px); font-weight: 800; margin-bottom: 14px; line-height: 1.5; }
+.hero p { font-size: clamp(17px, 2vw, 21px); margin-bottom: 8px; opacity: .95; }
+.btn { background: #fd6eb6; color: #fff; padding: 14px 34px; text-decoration: none; font-size: 18px; font-weight: 700; border-radius: 999px; margin-top: 22px; display: inline-block; box-shadow: 0 10px 24px rgba(0,0,0,.2); transition: transform .2s; }
+.btn:hover { transform: translateY(-3px); }
+
+/* sections */
+h2, h3, p, ul { margin-bottom: 18px; }
+h2 { font-size: 32px; font-weight: 800; line-height: 1.5; }
+h3 { font-size: 21px; font-weight: 700; }
+.python-what, .courses, .about, .contact { padding: 64px 0; }
+.python-what { text-align: center; }
+.python-what .logo { margin-bottom: 14px; }
+.python-what p { max-width: 760px; margin-left: auto; margin-right: auto; color: #555; }
+.python-what ul { list-style: none; display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; text-align: right; margin: 26px 0; padding: 0; }
+.python-what li { background: var(--card); border-radius: var(--r); padding: 18px 22px; box-shadow: 0 6px 20px rgba(0,0,0,.07); border-right: 5px solid var(--main); }
+.python-what li:nth-child(even) { border-right-color: var(--accent); }
+.python-what img[alt^="کودکان"] { border-radius: calc(var(--r) + 8px); box-shadow: 0 20px 50px rgba(0,0,0,.18); }
+
+.courses { background: #e9f8f4; }
+.courses h2 { text-align: center; margin-bottom: 40px; }
+.course-list { display: flex; flex-wrap: wrap; gap: 22px; justify-content: center; }
+.course { flex: 1 1 280px; max-width: 340px; }
+.course { background: var(--card); padding: 28px 22px; border-radius: var(--r); text-align: center; box-shadow: 0 8px 26px rgba(0,0,0,.08); transition: transform .25s, box-shadow .25s; position: relative; }
+.course:hover { transform: translateY(-8px); box-shadow: 0 18px 40px rgba(0,0,0,.15); }
+.course h3 i { display: grid; place-items: center; width: 62px; height: 62px; margin: 0 auto 14px; border-radius: 20px; background: var(--main); color: #fff; font-size: 26px; }
+.course:nth-child(even) h3 i { background: var(--accent); color: #fff; }
+.course h3 a { color: var(--ink); text-decoration: none; }
+.course h3 a::after { content: ""; position: absolute; inset: 0; }
+.course p { margin-bottom: 0; color: #666; }
+
+.about { text-align: center; }
+.about p { max-width: 760px; margin: 0 auto; font-size: 19px; }
+.about span { background: var(--accent); color: #fff !important; padding: 2px 14px; border-radius: 999px; font-weight: 700; }
+.contact { text-align: center; background: #e9f8f4; }
+.contact p { background: var(--card); max-width: 620px; margin: 0 auto 12px; padding: 14px 20px; border-radius: var(--r); box-shadow: 0 4px 14px rgba(0,0,0,.06); }
+.contact a { font-weight: 700; }
+
+form { display: flex; flex-direction: column; width: min(520px, 100%); margin: 0 auto; }
+input, textarea { padding: 14px; margin: 8px 0; border-radius: 12px; border: 2px solid #ddd; font-family: inherit; }
+button { background: var(--main); color: #fff; padding: 14px; font-size: 18px; border: none; border-radius: 999px; cursor: pointer; font-family: inherit; }
+
+footer { background: #00b894; color: #fff; text-align: center; padding: 22px 0; font-size: 15px; width: 100%; }
+footer p { margin: 0; }
+
+/* course pages */
+body > header:only-of-type h1:only-child { text-align: center; width: 100%; }
+header:not(:has(.container)) { text-align: center; padding: 56px 20px; position: static; }
+header:not(:has(.container)) h1 { font-size: clamp(28px, 5vw, 44px); }
+.course-details { width: min(860px, 90%); margin: -26px auto 60px; background: var(--card); border-radius: calc(var(--r) + 6px); box-shadow: 0 20px 50px rgba(0,0,0,.12); padding: 38px 40px; position: relative; }
+.course-details h2 { font-size: 24px; color: var(--main-d); }
+.course-details h3 { display: inline-block; background: var(--main); color: #fff; padding: 2px 18px; border-radius: 999px; font-size: 18px; margin-top: 10px; }
+.course-details ul { list-style: none; padding: 0; margin-bottom: 20px; }
+.course-details li { position: relative; padding: 6px 28px 6px 0; }
+.course-details li::before { content: ""; position: absolute; right: 4px; top: 17px; width: 10px; height: 10px; border-radius: 3px; background: var(--accent); transform: rotate(45deg); }
+code { direction: ltr; unicode-bidi: embed; background: #f0f0f6; padding: 1px 8px; border-radius: 6px; font-size: .92em; }
+.term { display: flex; align-items: flex-start; margin-bottom: 20px; }
+.term-image { margin-right: 15px; } .term-info { max-width: 600px; }
+
+@media (max-width: 700px) {
+  body { font-size: 16px; }
+  .python-what ul { grid-template-columns: 1fr; }
+  .course-details { padding: 26px 20px; }
+  header .container { justify-content: center; }
+  .hero { padding: 80px 0 90px; }
+}
