@@ -185,3 +185,14 @@ header { background: rgba(24, 16, 70, .94); }
 .course .blurb { margin: 10px 0 14px; font-size: 15.5px; color: var(--ink); opacity: .85; }
 .course .tag { display: inline-block; position: relative; z-index: 1; background: #efeaff; color: var(--main-d); font-weight: 700; font-size: 13.5px; padding: 3px 16px; border-radius: 999px; }
 .course-details .lead { font-size: 19px; color: var(--ink); background: #f6f3ff; border-right: 5px solid var(--accent); border-radius: 14px; padding: 14px 20px; margin-bottom: 26px; }
+
+/* Course meta + other courses */
+.course-meta { display: flex; flex-wrap: wrap; gap: 10px; margin: -8px 0 26px; }
+.course-meta .chip { background: #efeaff; color: var(--main-d); font-weight: 700; font-size: 14.5px; padding: 4px 16px; border-radius: 999px; }
+.course-meta .chip a { color: inherit; }
+.more-courses { margin-top: 36px; padding-top: 24px; border-top: 1px dashed #d9d2ff; text-align: center; }
+.more-courses h3 { background: none; color: var(--ink); padding: 0; margin: 0 0 14px; font-size: 18px; }
+.more-courses .pills { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.more-courses .pills a { background: #fff; border: 1px solid #e3ddff; color: var(--main-d); font-weight: 600; font-size: 15px; padding: 6px 16px; border-radius: 999px; text-decoration: none; transition: all .2s; }
+.more-courses .pills a:hover { background: var(--main); color: #fff; }
+.more-courses .home-link { display: inline-block; margin-top: 16px; font-weight: 700; }
