@@ -199,7 +199,7 @@ header { background: rgba(24, 16, 70, .94); }
 
 /* Per-term prerequisite */
 .prereq { display: inline-block; margin: 2px 0 8px; font-size: 14.5px; color: var(--main-d); background: #f6f3ff; padding: 2px 14px; border-radius: 999px; }
-/* Harvard / CS50P section */
+/* Harvard certificate section */
 .harvard { padding: 64px 0; background: linear-gradient(180deg, #fff 0%, #faf8ff 100%); }
 .harvard h2 { text-align: center; }
 .harvard .section-intro { margin-top: -8px; }
@@ -214,3 +214,7 @@ header { background: rgba(24, 16, 70, .94); }
 .hstep p { margin: 0; color: #555; font-size: 16px; }
 .harvard-note { background: #fff8e6; border: 1px solid #ffe2a0; border-radius: 14px; padding: 14px 20px; color: #5b4a05; max-width: 860px; margin: 0 auto; font-size: 15.5px; }
 @media (max-width: 800px) { .harvard-steps { grid-template-columns: 1fr; } }
+
+.harvard-guarantee { max-width: 760px; margin: 0 auto 18px; text-align: center; background: #fff; border: 1px solid #e3ddff; border-radius: var(--r); padding: 20px 24px; box-shadow: 0 6px 20px rgba(0,0,0,.06); }
+.harvard-guarantee h3 { margin: 0 0 6px; font-size: 19px; color: var(--main-d); }
+.harvard-guarantee p { margin: 0; color: #555; }
