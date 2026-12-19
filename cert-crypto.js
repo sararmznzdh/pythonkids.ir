@@ -35,5 +35,24 @@ const PKCert = (() => {
     const p = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: unb64(rec.iv) }, k, unb64(rec.data));
     return JSON.parse(dec.decode(p));
   }
-  return { norm, pretty, gen, hash, encrypt, decrypt };
+  // ---- signed certificates: the QR link carries the data + an ECDSA signature (no database needed) ----
+  const b64u = b => btoa(String.fromCharCode(...new Uint8Array(b))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const unb64u = s => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0));
+  const ALG = { name: 'ECDSA', hash: 'SHA-256' };
+  function serial() { return Array.from(crypto.getRandomValues(new Uint8Array(6)), x => ALPHA[x % 32]).join(''); }
+  async function sign(privJwk, f) {
+    const key = await crypto.subtle.importKey('jwk', privJwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
+    const payload = enc.encode([f.name, f.course, f.term, f.date, f.id].join('|'));
+    const sig = await crypto.subtle.sign(ALG, key, payload);
+    return b64u(payload) + '.' + b64u(sig);
+  }
+  async function verifySigned(pubJwk, token) {
+    const [p, s] = token.split('.');
+    const key = await crypto.subtle.importKey('jwk', pubJwk, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['verify']);
+    const payload = unb64u(p);
+    if (!(await crypto.subtle.verify(ALG, key, unb64u(s), payload))) throw new Error('bad');
+    const [name, course, term, date, id] = dec.decode(payload).split('|');
+    return { name, course, term, date, id };
+  }
+  return { norm, pretty, gen, hash, encrypt, decrypt, serial, sign, verifySigned };
 })();

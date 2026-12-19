@@ -11,30 +11,35 @@
 .tool h1{color:#4a2fd1;text-align:center}
 .tool .box{background:#fff;border-radius:22px;padding:20px 24px;margin:16px 0;box-shadow:0 8px 26px rgba(74,47,209,.12)}
 .tool label{display:block;font-weight:700;margin:12px 0 4px}
-.tool input,.tool textarea{width:100%;font:inherit;padding:10px 12px;border:2px solid #d9ceff;border-radius:12px;box-sizing:border-box}
-.tool textarea{min-height:120px;direction:ltr;font-family:monospace;font-size:13px}
+.tool input{width:100%;font:inherit;padding:10px 12px;border:2px solid #d9ceff;border-radius:12px;box-sizing:border-box}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .tool button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:12px 26px;margin:12px 6px 0 0;cursor:pointer;background:linear-gradient(135deg,#6d4aff,#8a6bff);color:#fff}
 .tool button.sec{background:#eee;color:#333}
-/* certificate (A4 landscape) */
-#cert{width:297mm;height:210mm;max-width:100%;aspect-ratio:297/210;margin:10px auto;position:relative;background:#fff;border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.18);overflow:hidden;box-sizing:border-box;padding:12mm;font-size:clamp(9px,1.5vw,16px)}
+.keyok{color:#138a4a;font-weight:700}.keybad{color:#c0392b;font-weight:700}
+#cert{width:297mm;height:210mm;max-width:100%;aspect-ratio:297/210;margin:10px auto;position:relative;background:linear-gradient(180deg,#f4efff,#fff 55%);border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.18);overflow:hidden;box-sizing:border-box;font-size:clamp(9px,1.5vw,16px)}
 #cert .frame{position:absolute;inset:7mm;border:2.2mm solid transparent;border-image:linear-gradient(135deg,#6d4aff,#fd6eb6,#ff8a3d) 1}
 #cert .frame2{position:absolute;inset:13mm;border:.6mm dashed #cfc6ff}
-#cert .in{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:14mm 20mm 10mm}
+#cert .mascot{position:absolute;left:16mm;bottom:30mm;width:62mm;height:auto}
+#cert .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:17mm 22mm 14mm 82mm}
 #cert h2{margin:0;font-size:3.1em;color:#4a2fd1}
 #cert .brand{font-weight:800;font-size:1.6em;color:#6d4aff}
 #cert .name{font-size:3em;font-weight:800;color:#1b1740;border-bottom:.3em solid #ffd43b;padding:0 1em}
 #cert .meta{font-size:1.5em;color:#444;line-height:1.9}
-#cert .foot{width:100%;display:flex;justify-content:space-between;align-items:flex-end}
-#cert .code{direction:ltr;font-family:monospace;font-size:1.4em;font-weight:700;color:#4a2fd1}
-#cert .vlabel{font-size:1.05em;color:#666}
-#cert .qr{width:22mm;height:22mm}
-@media print{body *{visibility:hidden}#cert,#cert *{visibility:visible}#cert{position:fixed;left:0;top:0;width:297mm;height:210mm;box-shadow:none;margin:0;border-radius:0}@page{size:A4 landscape;margin:0}}
+#cert .foot{width:100%;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+#cert .code{direction:ltr;font-family:monospace;font-size:1.3em;font-weight:700;color:#4a2fd1}
+#cert .vlabel{font-size:1em;color:#666;text-align:right}
+#cert .qr{width:30mm;height:30mm;background:#fff;padding:1.5mm;border-radius:3mm}
+@media print{body *{visibility:hidden}#cert,#cert *{visibility:visible}#cert{position:fixed;left:0;top:0;width:297mm;height:210mm;box-shadow:none;margin:0;border-radius:0;-webkit-print-color-adjust:exact;print-color-adjust:exact}@page{size:A4 landscape;margin:0}}
 </style>
 </head>
 <body style="background:#faf8ff">
 <div class="tool">
-<h1>ساخت گواهی و ثبت برای استعلام</h1>
+<h1>ساخت گواهی PythonKids</h1>
+<div class="box">
+<b>کلید امضا:</b> <span id="keystat" class="keybad">هنوز بارگذاری نشده</span>
+<label>فایل کلید (pythonkids-signing-key.json) را فقط یک بار انتخاب کنید؛ بعد در همین مرورگر ذخیره می‌ماند</label>
+<input type="file" id="keyfile" accept=".json,application/json">
+</div>
 <div class="box">
 <div class="row">
 <div><label>نام و نام خانوادگی دانش‌آموز</label><input id="name" placeholder="مثلاً سارا احمدی"></div>
@@ -43,23 +48,21 @@
 <div><label>ترم</label><input id="term" placeholder="مثلاً ترم ۱"></div>
 </div>
 <datalist id="courses"><option value="مقدمات پایتون"><option value="پایتون و بازی‌سازی"><option value="پایتون و اپلیکیشن‌سازی"><option value="پایتون و علم داده"><option value="پایتون و هوش مصنوعی"><option value="پایتون و طراحی سایت"></datalist>
-<label>آدرس سایت (برای بارکد)</label><input id="base" dir="ltr" value="https://www.pythonkids.ir/verify.html">
-<label>محتوای فعلی فایل certificates.json (اگر ابزار را از روی سایت باز کنید خودکار پر می‌شود؛ وگرنه از گیت‌هاب کپی کنید)</label>
-<textarea id="db">{"v":1,"records":{}}</textarea>
+<label>آدرس صفحهٔ استعلام (برای بارکد)</label><input id="base" dir="ltr" value="https://www.pythonkids.ir/verify.html">
 <button id="go">ساخت گواهی</button>
 </div>
 <div id="out" hidden>
-<div class="box"><b>مرحلهٔ ۱ ـ فایل جدید certificates.json:</b> کد زیر را کامل کپی کنید و در گیت‌هاب جای محتوای فایل <code dir="ltr">certificates.json</code> بگذارید و Commit کنید. بعد از چند دقیقه استعلام کار می‌کند.
-<textarea id="newdb" readonly></textarea><button id="copy" class="sec">کپی</button></div>
-<div class="box"><b>مرحلهٔ ۲ ـ گواهی:</b> یا همین گواهی آماده را چاپ کنید، یا اگر قالب خودتان را دارید (Word، پاورپوینت، Canva…) فقط تصویر بارکد را دانلود کنید و کد را زیرش بنویسید.<br>
-<div style="margin-top:10px">کد این گواهی: <b id="codeshow" dir="ltr" style="font-size:22px;color:#4a2fd1"></b></div>
-<button id="print">چاپ / ذخیره PDF</button><button id="dlqr" class="sec">دانلود تصویر بارکد (PNG)</button><button id="cpcode" class="sec">کپی کد</button></div>
-<div id="cert"><div class="frame"></div><div class="frame2"></div><div class="in">
+<div class="box"><b>گواهی آماده است.</b> همین گواهی را چاپ کنید، یا اگر قالب خودتان را دارید فقط تصویر بارکد را دانلود کنید و در قالب بگذارید. نیازی به آپلود یا تغییر چیزی در گیت‌هاب نیست.<br>
+<div style="margin-top:8px">شمارهٔ گواهی: <b id="codeshow" dir="ltr" style="font-size:20px;color:#4a2fd1"></b></div>
+<button id="print">چاپ / ذخیره PDF</button><button id="dlqr" class="sec">دانلود تصویر بارکد (PNG)</button><button id="cplink" class="sec">کپی لینک استعلام</button></div>
+<div id="cert"><div class="frame"></div><div class="frame2"></div>
+<img class="mascot" src="../assets/mascot.svg" alt="">
+<div class="in">
 <div><div class="brand">PythonKids · پایتون کیدز</div><h2>گواهی پایان دوره</h2></div>
 <div class="meta">این گواهی به</div>
 <div class="name" id="c-name"></div>
 <div class="meta">برای گذراندن موفق <b id="c-course"></b> – <b id="c-term"></b> تقدیم می‌شود.<br>تاریخ صدور: <span id="c-date"></span></div>
-<div class="foot"><div class="vlabel">برای استعلام، بارکد را اسکن کنید یا در pythonkids.ir/verify.html کد را وارد کنید<br><span class="code" id="c-code"></span></div><div class="qr" id="c-qr"></div></div>
+<div class="foot"><div class="vlabel">برای استعلام اصالت، بارکد را با دوربین گوشی اسکن کنید<br>pythonkids.ir/verify.html<br><span class="code" id="c-code"></span></div><div class="qr" id="c-qr"></div></div>
 </div></div>
 </div>
 </div>
@@ -67,37 +70,36 @@
 <script src="../cert-crypto.js"></script>
 <script>
 const $ = id => document.getElementById(id);
+let priv = null;
+function setKey(j) { priv = j; $('keystat').textContent = 'بارگذاری شد ✓'; $('keystat').className = 'keyok'; }
+try { const s = localStorage.getItem('pk_priv'); if (s) setKey(JSON.parse(s)); } catch (e) {}
+$('keyfile').onchange = async e => {
+  try { const j = JSON.parse(await e.target.files[0].text()); if (!j.d) throw 0; setKey(j); localStorage.setItem('pk_priv', JSON.stringify(j)); }
+  catch (err) { alert('این فایل کلید معتبر نیست'); }
+};
+let link = '';
+function qrSvg(url, cell) { const q = qrcode(0, 'L'); q.addData(url); q.make(); return q.createSvgTag({ cellSize: cell, margin: 0, scalable: true }); }
 $('go').onclick = async () => {
-  const name = $('name').value.trim(), course = $('course').value.trim(), term = $('term').value.trim(), date = $('date').value.trim();
-  if (!name || !course || !term || !date) { alert('همهٔ فیلدها را پر کنید'); return; }
-  let db; try { db = JSON.parse($('db').value); if (!db.records) throw 0; } catch (e) { alert('محتوای certificates.json معتبر نیست'); return; }
-  const code = PKCert.gen();
-  db.records[await PKCert.hash(code)] = await PKCert.encrypt(code, { name, course, term, date });
-  $('newdb').value = JSON.stringify(db, null, 1);
-  $('c-name').textContent = name; $('c-course').textContent = course; $('c-term').textContent = term; $('c-date').textContent = date;
-  $('c-code').textContent = PKCert.pretty(code);
-  const url = $('base').value.replace(/\?.*$/, '') + '?code=' + PKCert.pretty(code);
-  const qr = qrcode(0, 'M'); qr.addData(url); qr.make();
-  $('c-qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
-  $('codeshow').textContent = PKCert.pretty(code); window._qrurl = url;
-  localStorage.setItem('pk_db', $('newdb').value);
+  const f = { name: $('name').value.trim(), course: $('course').value.trim(), term: $('term').value.trim(), date: $('date').value.trim(), id: PKCert.serial() };
+  if (!priv) { alert('اول فایل کلید را انتخاب کنید'); return; }
+  if (!f.name || !f.course || !f.term || !f.date) { alert('همهٔ فیلدها را پر کنید'); return; }
+  if ([f.name, f.course, f.term, f.date].some(x => x.includes('|'))) { alert('از علامت | استفاده نکنید'); return; }
+  const token = await PKCert.sign(priv, f);
+  link = $('base').value.replace(/\?.*$/, '') + '?d=' + token;
+  $('c-name').textContent = f.name; $('c-course').textContent = f.course; $('c-term').textContent = f.term; $('c-date').textContent = f.date;
+  $('c-code').textContent = 'PK-' + f.id; $('codeshow').textContent = 'PK-' + f.id;
+  $('c-qr').innerHTML = qrSvg(link, 3);
   $('out').hidden = false; $('out').scrollIntoView({ behavior: 'smooth' });
 };
-$('copy').onclick = () => { $('newdb').select(); document.execCommand('copy'); $('copy').textContent = 'کپی شد ✓'; };
 $('print').onclick = () => window.print();
-$('cpcode').onclick = () => { navigator.clipboard.writeText($('codeshow').textContent); $('cpcode').textContent = 'کپی شد ✓'; };
+$('cplink').onclick = () => { navigator.clipboard.writeText(link); $('cplink').textContent = 'کپی شد ✓'; };
 $('dlqr').onclick = () => {
-  const q = qrcode(0, 'M'); q.addData(window._qrurl); q.make();
-  const n = q.getModuleCount(), cell = 20, m = 2, size = (n + 2 * m) * cell, c = document.createElement('canvas'); c.width = c.height = size;
+  const q = qrcode(0, 'L'); q.addData(link); q.make();
+  const n = q.getModuleCount(), cell = 12, m = 3, size = (n + 2 * m) * cell, c = document.createElement('canvas'); c.width = c.height = size;
   const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, size, size); g.fillStyle = '#000';
   for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect((k + m) * cell, (r + m) * cell, cell, cell);
   const a = document.createElement('a'); a.download = 'qr-' + $('codeshow').textContent + '.png'; a.href = c.toDataURL('image/png'); a.click();
 };
-// load the current certificates.json automatically (works when opened from the live site)
-(async () => {
-  try { const r = await fetch('../certificates.json', { cache: 'no-store' }); if (r.ok) { $('db').value = JSON.stringify(await r.json(), null, 1); return; } } catch (e) {}
-  const saved = localStorage.getItem('pk_db'); if (saved) $('db').value = saved;
-})();
 </script>
 </body>
 </html>

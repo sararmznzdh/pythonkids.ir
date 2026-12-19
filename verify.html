@@ -11,13 +11,14 @@
     <header>
         <h1>استعلام گواهی</h1>
         <nav class="page-nav"><a href="index.html">خانه</a><a href="index.html#courses">دوره‌ها</a><a href="index.html#harvard">گواهی هاروارد</a><a href="index.html#contact">تماس با ما</a></nav>
+        <img class="head-mascot" src="assets/mascot.svg" width="150" height="150" alt="" aria-hidden="true">
     </header>
 
     <section class="course-details verify">
-        <p class="lead">کد گواهی PythonKids را (که زیر گواهی چاپ شده یا از طریق بارکد همان گواهی) وارد کنید تا اصالت آن و مشخصات دوره را ببینید.</p>
+        <p class="lead">بارکد (QR) روی گواهی PythonKids را با دوربین گوشی اسکن کنید تا اصالت گواهی و مشخصات دوره نمایش داده شود. اگر لینک بارکد را دارید، می‌توانید آن را همین‌جا بچسبانید.</p>
         <form id="vform" class="vform" autocomplete="off">
-            <label for="code">کد گواهی</label>
-            <input id="code" name="code" dir="ltr" placeholder="PK-XXXX-XXXX-XXXX" maxlength="24" inputmode="latin" required>
+            <label for="code">لینک یا کد گواهی</label>
+            <input id="code" name="code" dir="ltr" placeholder="لینک بارکد یا کد PK-XXXX-XXXX-XXXX" inputmode="latin" required>
             <button type="submit" class="btn">استعلام</button>
         </form>
         <div id="result" class="vresult" hidden aria-live="polite"></div>
@@ -27,6 +28,7 @@
     <footer>
         <p>© 2024 PythonKids.ir - تمامی حقوق محفوظ است.</p>
     </footer>
+    <script src="public-key.js"></script>
     <script src="cert-crypto.js"></script>
     <script>
     (function () {
@@ -53,9 +55,30 @@
                 show(false, '<h3><i class="fa-solid fa-circle-xmark"></i> گواهی‌ای با این کد پیدا نشد</h3><p>کد را دوباره بررسی کنید. اگر مطمئن هستید درست است، از طریق واتس‌اپ با ما در تماس باشید.</p>');
             }
         }
-        form.addEventListener('submit', e => { e.preventDefault(); check(input.value); });
-        const q = new URLSearchParams(location.search).get('code');
-        if (q) { input.value = q; check(q); }
+        async function checkSigned(token) {
+            try {
+                const d = await PKCert.verifySigned(PK_PUBLIC_KEY, token);
+                show(true, '<h3><i class="fa-solid fa-circle-check"></i> گواهی معتبر است</h3><dl>' +
+                    '<dt>نام دانش‌آموز</dt><dd>' + esc(d.name) + '</dd>' +
+                    '<dt>دوره</dt><dd>' + esc(d.course) + '</dd>' +
+                    '<dt>ترم</dt><dd>' + esc(d.term) + '</dd>' +
+                    '<dt>تاریخ صدور</dt><dd>' + esc(d.date) + '</dd>' +
+                    '<dt>شمارهٔ گواهی</dt><dd dir="ltr">PK-' + esc(d.id) + '</dd></dl>');
+            } catch (e) {
+                show(false, '<h3><i class="fa-solid fa-circle-xmark"></i> این گواهی معتبر نیست</h3><p>اطلاعات گواهی تأیید نشد. اگر مطمئن هستید گواهی اصلی است، از طریق واتس‌اپ با ما در تماس باشید.</p>');
+            }
+        }
+        function go(v) {
+            v = String(v || '').trim();
+            const m = v.match(/[?&]d=([A-Za-z0-9_.\-]+)/);
+            if (m) return checkSigned(m[1]);
+            if (/^[A-Za-z0-9_\-]+\.[A-Za-z0-9_\-]+$/.test(v) && v.length > 40) return checkSigned(v);
+            return check(v);
+        }
+        form.addEventListener('submit', e => { e.preventDefault(); go(input.value); });
+        const sp = new URLSearchParams(location.search);
+        if (sp.get('d')) checkSigned(sp.get('d'));
+        else if (sp.get('code')) { input.value = sp.get('code'); check(sp.get('code')); }
     })();
     </script>
 <a class="wa-float" href="https://wa.me/989122931687?text=%D8%B3%D9%84%D8%A7%D9%85%D8%8C%20%D8%AF%D8%B1%D8%A8%D8%A7%D8%B1%D9%87%20%D8%AF%D9%88%D8%B1%D9%87%E2%80%8C%D9%87%D8%A7%DB%8C%20PythonKids%20%D8%B3%D8%A4%D8%A7%D9%84%20%D8%AF%D8%A7%D8%B4%D8%AA%D9%85." target="_blank" rel="noopener" aria-label="ارتباط از طریق واتس‌اپ"><i class="fa-brands fa-whatsapp"></i><span>واتس‌اپ</span></a>
