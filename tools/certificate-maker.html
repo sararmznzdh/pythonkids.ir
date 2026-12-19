@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>ساخت گواهی PythonKids (ابزار مدیریت)</title>
+<link rel="stylesheet" href="../styles.css">
+<style>
+.tool{max-width:1000px;margin:0 auto;padding:20px}
+.tool h1{color:#4a2fd1;text-align:center}
+.tool .box{background:#fff;border-radius:22px;padding:20px 24px;margin:16px 0;box-shadow:0 8px 26px rgba(74,47,209,.12)}
+.tool label{display:block;font-weight:700;margin:12px 0 4px}
+.tool input,.tool textarea{width:100%;font:inherit;padding:10px 12px;border:2px solid #d9ceff;border-radius:12px;box-sizing:border-box}
+.tool textarea{min-height:120px;direction:ltr;font-family:monospace;font-size:13px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tool button{font:inherit;font-weight:800;border:0;border-radius:999px;padding:12px 26px;margin:12px 6px 0 0;cursor:pointer;background:linear-gradient(135deg,#6d4aff,#8a6bff);color:#fff}
+.tool button.sec{background:#eee;color:#333}
+/* certificate (A4 landscape) */
+#cert{width:297mm;height:210mm;max-width:100%;aspect-ratio:297/210;margin:10px auto;position:relative;background:#fff;border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.18);overflow:hidden;box-sizing:border-box;padding:12mm;font-size:clamp(9px,1.5vw,16px)}
+#cert .frame{position:absolute;inset:7mm;border:2.2mm solid transparent;border-image:linear-gradient(135deg,#6d4aff,#fd6eb6,#ff8a3d) 1}
+#cert .frame2{position:absolute;inset:13mm;border:.6mm dashed #cfc6ff}
+#cert .in{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:14mm 20mm 10mm}
+#cert h2{margin:0;font-size:3.1em;color:#4a2fd1}
+#cert .brand{font-weight:800;font-size:1.6em;color:#6d4aff}
+#cert .name{font-size:3em;font-weight:800;color:#1b1740;border-bottom:.3em solid #ffd43b;padding:0 1em}
+#cert .meta{font-size:1.5em;color:#444;line-height:1.9}
+#cert .foot{width:100%;display:flex;justify-content:space-between;align-items:flex-end}
+#cert .code{direction:ltr;font-family:monospace;font-size:1.4em;font-weight:700;color:#4a2fd1}
+#cert .vlabel{font-size:1.05em;color:#666}
+#cert .qr{width:22mm;height:22mm}
+@media print{body *{visibility:hidden}#cert,#cert *{visibility:visible}#cert{position:fixed;left:0;top:0;width:297mm;height:210mm;box-shadow:none;margin:0;border-radius:0}@page{size:A4 landscape;margin:0}}
+</style>
+</head>
+<body style="background:#faf8ff">
+<div class="tool">
+<h1>ساخت گواهی و ثبت برای استعلام</h1>
+<div class="box">
+<div class="row">
+<div><label>نام و نام خانوادگی دانش‌آموز</label><input id="name" placeholder="مثلاً سارا احمدی"></div>
+<div><label>تاریخ صدور</label><input id="date" placeholder="مثلاً ۱۴۰۵/۰۹/۲۸"></div>
+<div><label>نام دوره</label><input id="course" list="courses" placeholder="مثلاً پایتون و بازی‌سازی"></div>
+<div><label>ترم</label><input id="term" placeholder="مثلاً ترم ۱"></div>
+</div>
+<datalist id="courses"><option value="مقدمات پایتون"><option value="پایتون و بازی‌سازی"><option value="پایتون و اپلیکیشن‌سازی"><option value="پایتون و علم داده"><option value="پایتون و هوش مصنوعی"><option value="پایتون و طراحی سایت"></datalist>
+<label>آدرس سایت (برای بارکد)</label><input id="base" dir="ltr" value="https://www.pythonkids.ir/verify.html">
+<label>محتوای فعلی فایل certificates.json (از گیت‌هاب کپی کنید؛ اگر خالی است همان پیش‌فرض بماند)</label>
+<textarea id="db">{"v":1,"records":{}}</textarea>
+<button id="go">ساخت گواهی</button>
+</div>
+<div id="out" hidden>
+<div class="box"><b>مرحلهٔ ۱ ـ فایل جدید certificates.json:</b> کد زیر را کامل کپی کنید و در گیت‌هاب جای محتوای فایل <code dir="ltr">certificates.json</code> بگذارید و Commit کنید. بعد از چند دقیقه استعلام کار می‌کند.
+<textarea id="newdb" readonly></textarea><button id="copy" class="sec">کپی</button></div>
+<div class="box"><b>مرحلهٔ ۲ ـ چاپ:</b> گواهی را چاپ یا به‌صورت PDF ذخیره کنید.<br><button id="print">چاپ / ذخیره PDF</button></div>
+<div id="cert"><div class="frame"></div><div class="frame2"></div><div class="in">
+<div><div class="brand">PythonKids · پایتون کیدز</div><h2>گواهی پایان دوره</h2></div>
+<div class="meta">این گواهی به</div>
+<div class="name" id="c-name"></div>
+<div class="meta">برای گذراندن موفق <b id="c-course"></b> – <b id="c-term"></b> تقدیم می‌شود.<br>تاریخ صدور: <span id="c-date"></span></div>
+<div class="foot"><div class="vlabel">برای استعلام، بارکد را اسکن کنید یا در pythonkids.ir/verify.html کد را وارد کنید<br><span class="code" id="c-code"></span></div><div class="qr" id="c-qr"></div></div>
+</div></div>
+</div>
+</div>
+<script src="../assets/qrcode.js"></script>
+<script src="../cert-crypto.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+$('go').onclick = async () => {
+  const name = $('name').value.trim(), course = $('course').value.trim(), term = $('term').value.trim(), date = $('date').value.trim();
+  if (!name || !course || !term || !date) { alert('همهٔ فیلدها را پر کنید'); return; }
+  let db; try { db = JSON.parse($('db').value); if (!db.records) throw 0; } catch (e) { alert('محتوای certificates.json معتبر نیست'); return; }
+  const code = PKCert.gen();
+  db.records[await PKCert.hash(code)] = await PKCert.encrypt(code, { name, course, term, date });
+  $('newdb').value = JSON.stringify(db, null, 1);
+  $('c-name').textContent = name; $('c-course').textContent = course; $('c-term').textContent = term; $('c-date').textContent = date;
+  $('c-code').textContent = PKCert.pretty(code);
+  const url = $('base').value.replace(/\?.*$/, '') + '?code=' + PKCert.pretty(code);
+  const qr = qrcode(0, 'M'); qr.addData(url); qr.make();
+  $('c-qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  $('out').hidden = false; $('out').scrollIntoView({ behavior: 'smooth' });
+};
+$('copy').onclick = () => { $('newdb').select(); document.execCommand('copy'); $('copy').textContent = 'کپی شد ✓'; };
+$('print').onclick = () => window.print();
+</script>
+</body>
+</html>
