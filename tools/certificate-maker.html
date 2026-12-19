@@ -44,14 +44,16 @@
 </div>
 <datalist id="courses"><option value="مقدمات پایتون"><option value="پایتون و بازی‌سازی"><option value="پایتون و اپلیکیشن‌سازی"><option value="پایتون و علم داده"><option value="پایتون و هوش مصنوعی"><option value="پایتون و طراحی سایت"></datalist>
 <label>آدرس سایت (برای بارکد)</label><input id="base" dir="ltr" value="https://www.pythonkids.ir/verify.html">
-<label>محتوای فعلی فایل certificates.json (از گیت‌هاب کپی کنید؛ اگر خالی است همان پیش‌فرض بماند)</label>
+<label>محتوای فعلی فایل certificates.json (اگر ابزار را از روی سایت باز کنید خودکار پر می‌شود؛ وگرنه از گیت‌هاب کپی کنید)</label>
 <textarea id="db">{"v":1,"records":{}}</textarea>
 <button id="go">ساخت گواهی</button>
 </div>
 <div id="out" hidden>
 <div class="box"><b>مرحلهٔ ۱ ـ فایل جدید certificates.json:</b> کد زیر را کامل کپی کنید و در گیت‌هاب جای محتوای فایل <code dir="ltr">certificates.json</code> بگذارید و Commit کنید. بعد از چند دقیقه استعلام کار می‌کند.
 <textarea id="newdb" readonly></textarea><button id="copy" class="sec">کپی</button></div>
-<div class="box"><b>مرحلهٔ ۲ ـ چاپ:</b> گواهی را چاپ یا به‌صورت PDF ذخیره کنید.<br><button id="print">چاپ / ذخیره PDF</button></div>
+<div class="box"><b>مرحلهٔ ۲ ـ گواهی:</b> یا همین گواهی آماده را چاپ کنید، یا اگر قالب خودتان را دارید (Word، پاورپوینت، Canva…) فقط تصویر بارکد را دانلود کنید و کد را زیرش بنویسید.<br>
+<div style="margin-top:10px">کد این گواهی: <b id="codeshow" dir="ltr" style="font-size:22px;color:#4a2fd1"></b></div>
+<button id="print">چاپ / ذخیره PDF</button><button id="dlqr" class="sec">دانلود تصویر بارکد (PNG)</button><button id="cpcode" class="sec">کپی کد</button></div>
 <div id="cert"><div class="frame"></div><div class="frame2"></div><div class="in">
 <div><div class="brand">PythonKids · پایتون کیدز</div><h2>گواهی پایان دوره</h2></div>
 <div class="meta">این گواهی به</div>
@@ -77,10 +79,25 @@ $('go').onclick = async () => {
   const url = $('base').value.replace(/\?.*$/, '') + '?code=' + PKCert.pretty(code);
   const qr = qrcode(0, 'M'); qr.addData(url); qr.make();
   $('c-qr').innerHTML = qr.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+  $('codeshow').textContent = PKCert.pretty(code); window._qrurl = url;
+  localStorage.setItem('pk_db', $('newdb').value);
   $('out').hidden = false; $('out').scrollIntoView({ behavior: 'smooth' });
 };
 $('copy').onclick = () => { $('newdb').select(); document.execCommand('copy'); $('copy').textContent = 'کپی شد ✓'; };
 $('print').onclick = () => window.print();
+$('cpcode').onclick = () => { navigator.clipboard.writeText($('codeshow').textContent); $('cpcode').textContent = 'کپی شد ✓'; };
+$('dlqr').onclick = () => {
+  const q = qrcode(0, 'M'); q.addData(window._qrurl); q.make();
+  const n = q.getModuleCount(), cell = 20, m = 2, size = (n + 2 * m) * cell, c = document.createElement('canvas'); c.width = c.height = size;
+  const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, size, size); g.fillStyle = '#000';
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect((k + m) * cell, (r + m) * cell, cell, cell);
+  const a = document.createElement('a'); a.download = 'qr-' + $('codeshow').textContent + '.png'; a.href = c.toDataURL('image/png'); a.click();
+};
+// load the current certificates.json automatically (works when opened from the live site)
+(async () => {
+  try { const r = await fetch('../certificates.json', { cache: 'no-store' }); if (r.ok) { $('db').value = JSON.stringify(await r.json(), null, 1); return; } } catch (e) {}
+  const saved = localStorage.getItem('pk_db'); if (saved) $('db').value = saved;
+})();
 </script>
 </body>
 </html>

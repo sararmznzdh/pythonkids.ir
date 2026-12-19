@@ -281,3 +281,25 @@ pre.code { background: #1b1740; color: #7dffb0; padding: 16px 22px; border-radiu
 .vresult h3 { background: none; padding: 0; display: block; box-shadow: none; }
 .timeline li::before { content: none; display: none; }
 .timeline h3 { background: none; padding: 0; display: block; box-shadow: none; }
+
+/* ===== polish ===== */
+.stats { margin-top: -54px; position: relative; z-index: 3; padding: 0 0 10px; }
+.stats ul { list-style: none; margin: 0 auto; padding: 0; max-width: 980px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+.stats li { background: #fff; border-radius: 22px; padding: 18px 12px; text-align: center; box-shadow: 0 14px 34px rgba(74,47,209,.18); border: 1px solid #ece7ff; margin: 0; }
+.stats li::before { content: none; display: none; }
+.stats i { display: grid; place-items: center; width: 46px; height: 46px; margin: 0 auto 8px; border-radius: 14px; background: linear-gradient(135deg, #6d4aff, #fd6eb6); color: #fff; font-size: 20px; }
+.stats b { display: block; font-size: 20px; color: var(--ink); }
+.stats span { color: #666; font-size: 14px; }
+@media (max-width: 760px) { .stats ul { grid-template-columns: repeat(2, 1fr); } .stats { margin-top: -30px; } }
+section > .container > h2 { position: relative; text-align: center; padding-bottom: 14px; }
+section > .container > h2::after { content: ""; display: block; width: 74px; height: 6px; border-radius: 6px; margin: 10px auto 0; background: linear-gradient(90deg, #6d4aff, #fd6eb6, #ff8a3d); }
+.hero h2::after { display: none !important; }
+.course { border: 1px solid #efeaff; }
+.course:hover { border-color: #b9a6ff; }
+.python-what img, .about-art img, .courses > .container > div > img { border-radius: 28px; box-shadow: 0 20px 45px rgba(74,47,209,.22); }
+@media (min-width: 900px) {
+  .about .container { display: grid; grid-template-columns: 1.3fr .7fr; gap: 30px; align-items: center; text-align: right; }
+  .about .container > h2, .about .container > .section-intro { grid-column: 1 / -1; text-align: center; }
+  .about-art { grid-column: 2; grid-row: 3 / span 2; margin: 0; max-width: 280px; justify-self: center; }
+  .about .container > p:not(.section-intro) { grid-column: 1; font-size: 19px; }
+}
