@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 500" role="img" aria-label="مار پایتونِ بامزه که با لپ‌تاپ کد می‌نویسد">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58c26a"/><stop offset="1" stop-color="#2f9a52"/></linearGradient>
+<linearGradient id="l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9bcc7"/><stop offset="1" stop-color="#7d8190"/></linearGradient></defs>
+<style>.neck{transform-box:fill-box;transform-origin:50% 100%;animation:n 3.2s ease-in-out infinite alternate}
+.hd{transform-box:fill-box;transform-origin:50% 90%;animation:h 2.4s ease-in-out infinite alternate}
+.bl{transform-box:fill-box;transform-origin:center;animation:b 4.5s infinite}.tg{animation:t 2.6s steps(1) infinite}
+@keyframes n{to{transform:rotate(2.5deg)}}@keyframes h{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
+@keyframes b{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}@keyframes t{0%,72%{opacity:0}73%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}</style>
+<ellipse cx="250" cy="462" rx="190" ry="22" fill="#000" opacity=".12"/>
+<ellipse cx="250" cy="410" rx="196" ry="62" fill="#2a8a4a"/>
+<ellipse cx="250" cy="402" rx="196" ry="58" fill="url(#g)"/>
+<ellipse cx="250" cy="392" rx="120" ry="26" fill="#2a8a4a" opacity=".9"/>
+<ellipse cx="412" cy="425" rx="24" ry="17" transform="rotate(-24 412 425)" fill="#8b7650" stroke="#e7e48a" stroke-width="6"/><ellipse cx="378" cy="439" rx="24" ry="17" transform="rotate(-17 378 439)" fill="#8b7650" stroke="#e7e48a" stroke-width="6"/><ellipse cx="325" cy="450" rx="24" ry="17" transform="rotate(-9 325 450)" fill="#8b7650" stroke="#e7e48a" stroke-width="6"/><ellipse cx="262" cy="454" rx="24" ry="17" transform="rotate(-1 262 454)" fill="#8b7650" stroke="#e7e48a" stroke-width="6"/><ellipse cx="197" cy="452" rx="24" ry="17" transform="rotate(6 197 452)" fill="#8b7650" stroke="#e7e48a" stroke-width="6"/><ellipse cx="139" cy="444" rx="24" ry="17" transform="rotate(14 139 444)" fill="#8b7650" stroke="#e7e48a" stroke-width="6"/><ellipse cx="98" cy="431" rx="24" ry="17" transform="rotate(22 98 431)" fill="#8b7650" stroke="#e7e48a" stroke-width="6"/>
+<path d="M420 420c50-6 56 34 22 40c-26 3-30-22-12-24" fill="none" stroke="#2f9a52" stroke-width="26" stroke-linecap="round"/><path d="M420 420c50-6 56 34 22 40c-26 3-30-22-12-24" fill="none" stroke="#58c26a" stroke-width="14" stroke-linecap="round"/>
+<g class="neck"><path d="M255 400C230 330 300 300 275 215" fill="none" stroke="#2f9a52" stroke-width="84" stroke-linecap="round"/>
+<path d="M248 400C225 335 290 305 268 220" fill="none" stroke="#dfe98f" stroke-width="46" stroke-linecap="round"/>
+<g fill="none" stroke="#c9d36a" stroke-width="3"><path d="M232 340h30M236 310h30M246 280h28M252 250h26"/></g>
+<g class="hd"><ellipse cx="275" cy="160" rx="100" ry="78" fill="#2f9a52"/><ellipse cx="275" cy="154" rx="98" ry="74" fill="url(#g)"/>
+<ellipse cx="238" cy="196" rx="60" ry="38" fill="#e9eea0"/>
+<ellipse cx="335" cy="95" rx="32" ry="20" fill="#8b7650" stroke="#e7e48a" stroke-width="5" transform="rotate(25 335 95)"/>
+<g class="bl"><ellipse cx="238" cy="148" rx="30" ry="34" fill="#fff"/><ellipse cx="322" cy="146" rx="30" ry="34" fill="#fff"/>
+<circle cx="244" cy="152" r="19" fill="#4a2f1b"/><circle cx="326" cy="150" r="19" fill="#4a2f1b"/><circle cx="244" cy="152" r="10" fill="#120a05"/><circle cx="326" cy="150" r="10" fill="#120a05"/>
+<circle cx="251" cy="144" r="6" fill="#fff"/><circle cx="333" cy="142" r="6" fill="#fff"/></g>
+
+<path d="M205 205q30 24 62 4" stroke="#7a3b2a" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M225 214q14 14 32 0z" fill="#ff6b6b"/>
+<g class="tg"><path d="M200 196q-24 6-34 22" stroke="#ff4d6d" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+<circle cx="205" cy="180" r="3" fill="#7da34a"/><circle cx="222" cy="176" r="3" fill="#7da34a"/></g></g>
+<path d="M60 300l190-12 40 94-210 6z" fill="url(#l)" stroke="#6a6e7c" stroke-width="4" stroke-linejoin="round"/>
+<text x="170" y="350" font-family="monospace" font-weight="700" font-size="38" fill="#fff" opacity=".85" text-anchor="middle" transform="rotate(-4 170 350)">&lt;/&gt;</text>
+<path d="M82 390l210-8 30 22-224 16z" fill="#a5a8b4" stroke="#6a6e7c" stroke-width="4" stroke-linejoin="round"/>
+<ellipse cx="330" cy="372" rx="52" ry="26" fill="#2f9a52"/><ellipse cx="330" cy="368" rx="50" ry="22" fill="url(#g)"/><path d="M300 360q10-8 24 0M326 356q10-8 24 0" stroke="#e7e48a" stroke-width="5" fill="none" stroke-linecap="round"/>
+</svg>
